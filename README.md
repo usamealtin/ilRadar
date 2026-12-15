@@ -6,6 +6,12 @@ A SwiftUI geography game for iOS. Find all 81 provinces of Türkiye by tapping a
 
 The game interface is in Turkish. [Türkçe proje açıklaması](README.tr.md)
 
+## Screenshots
+
+| 81 Provinces | Blind Map | Mastery Passport |
+| :---: | :---: | :---: |
+| ![Color-coded map with Kayseri as the target](docs/screenshots/map.jpg) | ![Find Bitlis using province outlines alone](docs/screenshots/blind.jpg) | ![Regional progress and personal records](docs/screenshots/passport.jpg) |
+
 ## Play
 
 Choose a mode, read the prompt and tap a province. Pinch to zoom and drag to pan. The passport tracks the provinces you have mastered, your best Blitz score and your longest survival streak on the device.

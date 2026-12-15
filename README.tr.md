@@ -2,6 +2,12 @@
 
 **İlRadar**, Türkiye'nin 81 ilini harita üzerinden keşfetmeye, tanımaya ve farklı oyun modlarıyla hız/dikkat becerilerini sınamaya odaklanan, **SwiftUI** ile geliştirilmiş dokunmatik bir iOS coğrafya oyunudur. Klavye girişine ihtiyaç duymadan doğrudan vektörel harita etkileşimi ve sezgisel dokunma kontrolleriyle çalışır.
 
+## Ekran görüntüleri
+
+| 81 İl | Kör Harita | Ustalık Pasaportu |
+| :---: | :---: | :---: |
+| ![Kayseri hedefli renkli il haritası](docs/screenshots/map.jpg) | ![Bölge renkleri olmadan Bitlis’i bulma turu](docs/screenshots/blind.jpg) | ![Bölgesel ilerleme ve kişisel rekorlar](docs/screenshots/passport.jpg) |
+
 ---
 
 ## ✨ Öne Çıkan Özellikler
