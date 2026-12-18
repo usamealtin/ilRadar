@@ -276,7 +276,7 @@ struct ContentView: View {
     private func modeDescription(for mode: GameMode) -> String {
         switch mode {
         case .classic:
-            return "81 ili isim ve plaka sorularıyla keşfet"
+            return "81 ili plaka kodu ve adıyla keşfet"
         case .detective:
             return "Coğrafi, tarihi ve kültürel ipuçlarından ili bul"
         case .blitz:

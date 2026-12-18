@@ -2,7 +2,7 @@
 
 # ilRadar
 
-A SwiftUI geography game for iOS. Learn the 81 provinces of Türkiye through alternating name and license plate questions on an interactive map, then explore the world on a rotatable, zoomable globe. Play at your own pace, race a 60-second timer or use historical clues to identify a province.
+A SwiftUI geography game for iOS. Learn the 81 provinces of Türkiye with province names and license plate codes shown together on an interactive map, then explore the world on a rotatable, zoomable globe. Play at your own pace, race a 60-second timer or use historical clues to identify a province.
 
 The game interface is in Turkish. [Türkçe proje açıklaması](README.tr.md)
 
@@ -18,7 +18,7 @@ Choose a mode from the top menu, read the prompt and tap the correct province or
 
 | Mode | Challenge |
 | --- | --- |
-| Türkiye | Alternate between province names and license plate codes to find all 81 provinces in a single round. |
+| Türkiye | Find all 81 provinces in one round using each province’s license plate code and name together (e.g. 01 Adana). |
 | Dünya | Find countries and territories by rotating and zooming the interactive globe. |
 | Dedektif | Alternate between geographic clues and cultural or historical clues. |
 | Meydan Okuma | Choose 60 Saniye to race against the clock, or 3 Can to protect a three-life streak. |

@@ -22,7 +22,7 @@ final class GameEngine {
     var feedbackBanner: String?
 
     private var timer: Timer?
-    private var nextPromptUsesAlternate = false
+    private var nextDetectivePromptUsesHeritage = false
     private let passport: PassportStore
 
     init(passport: PassportStore) {
@@ -33,7 +33,7 @@ final class GameEngine {
     func startNewGame(mode: GameMode) {
         timer?.invalidate()
         self.mode = mode
-        self.nextPromptUsesAlternate = false
+        self.nextDetectivePromptUsesHeritage = false
         self.foundIDs = []
         self.lastFoundID = nil
         self.wrongFlashID = nil
@@ -84,14 +84,8 @@ final class GameEngine {
         guard let t = currentTarget else { return }
         switch mode {
         case .classic:
-            if nextPromptUsesAlternate {
-                promptBadge = "PLAKADAN BUL"
-                promptTitle = "\(t.plateString) Plakalı İl"
-            } else {
-                promptBadge = "İLİ BUL"
-                promptTitle = t.name
-            }
-            nextPromptUsesAlternate.toggle()
+            promptBadge = "İLİ BUL"
+            promptTitle = "\(t.plateString) \(t.name)"
         case .survival:
             promptBadge = "HARİTADA BUL"
             promptTitle = t.name
@@ -99,14 +93,14 @@ final class GameEngine {
             promptBadge = "60 SANİYE"
             promptTitle = t.name
         case .detective:
-            if nextPromptUsesAlternate {
+            if nextDetectivePromptUsesHeritage {
                 promptBadge = "KÜLTÜR & MİRAS"
                 promptTitle = t.heritage
             } else {
                 promptBadge = "COĞRAFİ İPUCU"
                 promptTitle = t.clue
             }
-            nextPromptUsesAlternate.toggle()
+            nextDetectivePromptUsesHeritage.toggle()
         case .worldCountry:
             promptBadge = "HEDEF ÜLKE"
             promptTitle = t.name

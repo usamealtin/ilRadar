@@ -26,7 +26,7 @@
 
 | Mod | Açıklama | Odak |
 | :--- | :--- | :--- |
-| **Türkiye** | 81 ili dönüşümlü il adı ve plaka kodu sorularıyla tek turda bul. | İl konumu ve plaka bilgisi |
+| **Türkiye** | 81 ili plaka kodu ve adı birlikte gösterilerek tek turda bul (ör. 01 Adana). | İl konumu ve plaka bilgisi |
 | **Dünya** | Küreyi döndürerek ve yakınlaştırarak hedef ülkeyi bul. | Dünya coğrafyası |
 | **Dedektif** | Dönüşümlü coğrafi, tarihi ve kültürel ipuçlarından ili bul. | Coğrafya ve kültür bilgisi |
 | **Meydan Okuma** | 60 Saniye ile süreye karşı yarış veya 3 Can ile serini koru. | Hız ve doğruluk |
