@@ -1,6 +1,6 @@
-# İlRadar — Türkiye ve Dünya Coğrafya Oyunu
+# ilRadar — Türkiye ve Dünya Coğrafya Oyunu
 
-**İlRadar**, Türkiye’nin 81 ilini ve döndürülebilen dünya küresi üzerinde ülkeleri keşfetmeye, farklı oyun modlarıyla coğrafya bilgisini geliştirmeye odaklanan, **SwiftUI** ile geliştirilmiş dokunmatik bir iOS coğrafya oyunudur. Klavye girişine ihtiyaç duymadan doğrudan vektörel harita etkileşimi ve sezgisel dokunma kontrolleriyle çalışır.
+**ilRadar**, Türkiye’nin 81 ilini ve döndürülebilen dünya küresi üzerinde ülkeleri keşfetmeye, farklı oyun modlarıyla coğrafya bilgisini geliştirmeye odaklanan, **SwiftUI** ile geliştirilmiş dokunmatik bir iOS coğrafya oyunudur. Klavye girişine ihtiyaç duymadan doğrudan vektörel harita etkileşimi ve sezgisel dokunma kontrolleriyle çalışır.
 
 ## Ekran görüntüleri
 
@@ -48,9 +48,9 @@
 
 ```text
 ilRadar/
-├── harita.xcodeproj/          # Xcode proje yapılandırması
-└── harita/
-    ├── haritaApp.swift         # Uygulama giriş noktası (@main)
+├── ilRadar.xcodeproj/          # Xcode proje yapılandırması
+└── ilRadar/
+    ├── ilRadarApp.swift         # Uygulama giriş noktası (@main)
     ├── ContentView.swift       # Ana ekran, mod menüsü, hedef kartı, istatistikler ve Pasaport ekranı
     ├── GameEngine.swift        # Oyun durumları, mod kuralları, skor/can/süre yönetimi
     ├── Models.swift            # İl, bölge, oyun modu ve pasaport veri modelleri (`PassportStore`)
@@ -65,7 +65,7 @@ ilRadar/
 
 ## Xcode ile çalıştırma
 
-`harita.xcodeproj` dosyasını açın. **harita** şemasını ve iOS 17.5 veya üzeri bir iPhone simülatörünü seçip **⌘R** tuşlarına basın. Harita verisi proje içinde yer alır.
+`ilRadar.xcodeproj` dosyasını açın. **ilRadar** şemasını ve iOS 17.5 veya üzeri bir iPhone simülatörünü seçip **⌘R** tuşlarına basın. Harita verisi proje içinde yer alır.
 
 ## Harita verileri
 

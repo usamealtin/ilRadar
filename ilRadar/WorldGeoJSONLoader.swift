@@ -152,6 +152,50 @@ struct WorldCountry: Identifiable, Equatable, Hashable {
     let rings: [[(lon: Double, lat: Double)]]
     let centerLat: Double
     let centerLon: Double
+    // Precompute geographic vertices once; zoom and rotation can then redraw at full screen resolution.
+    let sphereRings: [[SIMD3<Double>]]
+
+    init(
+        id: String,
+        name: String,
+        region: String,
+        rings: [[(lon: Double, lat: Double)]],
+        centerLat: Double,
+        centerLon: Double
+    ) {
+        self.id = id
+        self.name = name
+        self.region = region
+        self.rings = rings
+        self.centerLat = centerLat
+        self.centerLon = centerLon
+        self.sphereRings = rings.map { ring in
+            ring.map { point in
+                let lat = point.lat * .pi / 180
+                let lon = point.lon * .pi / 180
+                return SIMD3(cos(lat) * sin(lon), sin(lat), cos(lat) * cos(lon))
+            }
+        }
+    }
+
+    // Test actual country boundaries rather than guessing from the nearest country center.
+    func contains(latitude: Double, longitude: Double) -> Bool {
+        var containsPoint = false
+        for ring in rings where ring.count >= 3 {
+            var previous = ring[ring.count - 1]
+            for point in ring {
+                if (point.lat > latitude) != (previous.lat > latitude) {
+                    let cross = point.lon + (latitude - point.lat) *
+                        (previous.lon - point.lon) / (previous.lat - point.lat)
+                    if longitude < cross {
+                        containsPoint.toggle()
+                    }
+                }
+                previous = point
+            }
+        }
+        return containsPoint
+    }
 
     static func == (lhs: WorldCountry, rhs: WorldCountry) -> Bool {
         lhs.id == rhs.id &&

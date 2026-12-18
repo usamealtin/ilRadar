@@ -54,7 +54,6 @@ struct ContentView: View {
                             WorldGlobeView(
                                 countries: worldCountries,
                                 foundIDs: worldFoundIDs,
-                                targetID: worldTargetCountry?.id,
                                 wrongFlashID: worldWrongFlashID
                             ) { tappedCountry in
                                 handleWorldCountryTap(tappedCountry)
@@ -138,7 +137,7 @@ struct ContentView: View {
                 .padding(.horizontal, 12)
                 .padding(.vertical, 8)
             }
-            .navigationTitle("İlRadar")
+            .navigationTitle("ilRadar")
             .navigationBarTitleDisplayMode(.inline)
             .toolbarColorScheme(.dark, for: .navigationBar)
             .toolbar {
@@ -415,7 +414,7 @@ struct ContentView: View {
 
     private var gameOverSheet: some View {
         let shareText = """
-        🧭 İlRadar (\(engine.mode.rawValue))
+        🧭 ilRadar (\(engine.mode.rawValue))
         Skor: \(engine.score) • Bulunan: \(engine.foundIDs.count)/81
         """
 

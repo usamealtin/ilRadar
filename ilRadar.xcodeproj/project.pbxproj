@@ -7,7 +7,7 @@
 	objects = {
 
 /* Begin PBXBuildFile section */
-		5E8334CF30AC6C4F00F7D824 /* haritaApp.swift in Sources */ = {isa = PBXBuildFile; fileRef = 5E8334CE30AC6C4F00F7D824 /* haritaApp.swift */; };
+		5E8334CF30AC6C4F00F7D824 /* ilRadarApp.swift in Sources */ = {isa = PBXBuildFile; fileRef = 5E8334CE30AC6C4F00F7D824 /* ilRadarApp.swift */; };
 		5E8334D130AC6C4F00F7D824 /* ContentView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 5E8334D030AC6C4F00F7D824 /* ContentView.swift */; };
 		5E8334D330AC6C5400F7D824 /* Assets.xcassets in Resources */ = {isa = PBXBuildFile; fileRef = 5E8334D230AC6C5400F7D824 /* Assets.xcassets */; };
 		5E8334D630AC6C5400F7D824 /* Preview Assets.xcassets in Resources */ = {isa = PBXBuildFile; fileRef = 5E8334D530AC6C5400F7D824 /* Preview Assets.xcassets */; };
@@ -22,8 +22,8 @@
 /* End PBXBuildFile section */
 
 /* Begin PBXFileReference section */
-		5E8334CB30AC6C4F00F7D824 /* İlRadar.app */ = {isa = PBXFileReference; explicitFileType = wrapper.application; includeInIndex = 0; path = "İlRadar.app"; sourceTree = BUILT_PRODUCTS_DIR; };
-		5E8334CE30AC6C4F00F7D824 /* haritaApp.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = haritaApp.swift; sourceTree = "<group>"; };
+		5E8334CB30AC6C4F00F7D824 /* ilRadar.app */ = {isa = PBXFileReference; explicitFileType = wrapper.application; includeInIndex = 0; path = "ilRadar.app"; sourceTree = BUILT_PRODUCTS_DIR; };
+		5E8334CE30AC6C4F00F7D824 /* ilRadarApp.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ilRadarApp.swift; sourceTree = "<group>"; };
 		5E8334D030AC6C4F00F7D824 /* ContentView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ContentView.swift; sourceTree = "<group>"; };
 		5E8334D230AC6C5400F7D824 /* Assets.xcassets */ = {isa = PBXFileReference; lastKnownFileType = folder.assetcatalog; path = Assets.xcassets; sourceTree = "<group>"; };
 		5E8334D530AC6C5400F7D824 /* Preview Assets.xcassets */ = {isa = PBXFileReference; lastKnownFileType = folder.assetcatalog; path = "Preview Assets.xcassets"; sourceTree = "<group>"; };
@@ -51,7 +51,7 @@
 		5E8334C230AC6C4F00F7D824 = {
 			isa = PBXGroup;
 			children = (
-				5E8334CD30AC6C4F00F7D824 /* harita */,
+				5E8334CD30AC6C4F00F7D824 /* ilRadar */,
 				5E8334CC30AC6C4F00F7D824 /* Products */,
 			);
 			sourceTree = "<group>";
@@ -59,15 +59,15 @@
 		5E8334CC30AC6C4F00F7D824 /* Products */ = {
 			isa = PBXGroup;
 			children = (
-				5E8334CB30AC6C4F00F7D824 /* İlRadar.app */,
+				5E8334CB30AC6C4F00F7D824 /* ilRadar.app */,
 			);
 			name = Products;
 			sourceTree = "<group>";
 		};
-		5E8334CD30AC6C4F00F7D824 /* harita */ = {
+		5E8334CD30AC6C4F00F7D824 /* ilRadar */ = {
 			isa = PBXGroup;
 			children = (
-				5E8334CE30AC6C4F00F7D824 /* haritaApp.swift */,
+				5E8334CE30AC6C4F00F7D824 /* ilRadarApp.swift */,
 				5E8334D030AC6C4F00F7D824 /* ContentView.swift */,
 				5E8334D230AC6C5400F7D824 /* Assets.xcassets */,
 				5E8334D430AC6C5400F7D824 /* Preview Content */,
@@ -80,7 +80,7 @@
 				A10100040000000000000001 /* WorldGeoJSONLoader.swift */,
 				A10100060000000000000001 /* world-countries.geojson */,
 			);
-			path = harita;
+			path = ilRadar;
 			sourceTree = "<group>";
 		};
 		5E8334D430AC6C5400F7D824 /* Preview Content */ = {
@@ -94,9 +94,9 @@
 /* End PBXGroup section */
 
 /* Begin PBXNativeTarget section */
-		5E8334CA30AC6C4F00F7D824 /* harita */ = {
+		5E8334CA30AC6C4F00F7D824 /* ilRadar */ = {
 			isa = PBXNativeTarget;
-			buildConfigurationList = 5E8334D930AC6C5400F7D824 /* Build configuration list for PBXNativeTarget "harita" */;
+			buildConfigurationList = 5E8334D930AC6C5400F7D824 /* Build configuration list for PBXNativeTarget "ilRadar" */;
 			buildPhases = (
 				5E8334C730AC6C4F00F7D824 /* Sources */,
 				5E8334C830AC6C4F00F7D824 /* Frameworks */,
@@ -106,9 +106,9 @@
 			);
 			dependencies = (
 			);
-			name = harita;
-			productName = harita;
-			productReference = 5E8334CB30AC6C4F00F7D824 /* İlRadar.app */;
+			name = ilRadar;
+			productName = ilRadar;
+			productReference = 5E8334CB30AC6C4F00F7D824 /* ilRadar.app */;
 			productType = "com.apple.product-type.application";
 		};
 /* End PBXNativeTarget section */
@@ -126,7 +126,7 @@
 					};
 				};
 			};
-			buildConfigurationList = 5E8334C630AC6C4F00F7D824 /* Build configuration list for PBXProject "harita" */;
+			buildConfigurationList = 5E8334C630AC6C4F00F7D824 /* Build configuration list for PBXProject "ilRadar" */;
 			compatibilityVersion = "Xcode 14.0";
 			developmentRegion = en;
 			hasScannedForEncodings = 0;
@@ -139,7 +139,7 @@
 			projectDirPath = "";
 			projectRoot = "";
 			targets = (
-				5E8334CA30AC6C4F00F7D824 /* harita */,
+				5E8334CA30AC6C4F00F7D824 /* ilRadar */,
 			);
 		};
 /* End PBXProject section */
@@ -169,7 +169,7 @@
 				5E8334E130AC71C000F7D824 /* GameEngine.swift in Sources */,
 				5E8334DD30AC716A00F7D824 /* Models.swift in Sources */,
 				5E8334D130AC6C4F00F7D824 /* ContentView.swift in Sources */,
-				5E8334CF30AC6C4F00F7D824 /* haritaApp.swift in Sources */,
+				5E8334CF30AC6C4F00F7D824 /* ilRadarApp.swift in Sources */,
 				5E8334DF30AC719E00F7D824 /* TurkeyMapView.swift in Sources */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;
@@ -304,11 +304,11 @@
 				ASSETCATALOG_COMPILER_INCLUDE_ALL_APPICON_ASSETS = YES;
 				CODE_SIGN_STYLE = Automatic;
 				CURRENT_PROJECT_VERSION = 1;
-				DEVELOPMENT_ASSET_PATHS = "\"harita/Preview Content\"";
+				DEVELOPMENT_ASSET_PATHS = "\"ilRadar/Preview Content\"";
 				DEVELOPMENT_TEAM = "";
 				ENABLE_PREVIEWS = YES;
 				GENERATE_INFOPLIST_FILE = YES;
-				INFOPLIST_KEY_CFBundleDisplayName = "İlRadar";
+				INFOPLIST_KEY_CFBundleDisplayName = "ilRadar";
 				INFOPLIST_KEY_UIApplicationSceneManifest_Generation = YES;
 				INFOPLIST_KEY_UIApplicationSupportsIndirectInputEvents = YES;
 				INFOPLIST_KEY_UILaunchScreen_Generation = YES;
@@ -320,7 +320,7 @@
 				);
 				MARKETING_VERSION = 1.0;
 				PRODUCT_BUNDLE_IDENTIFIER = com.usame.harita;
-				PRODUCT_NAME = "İlRadar";
+				PRODUCT_NAME = "ilRadar";
 				SWIFT_EMIT_LOC_STRINGS = YES;
 				SWIFT_VERSION = 5.0;
 				TARGETED_DEVICE_FAMILY = "1,2";
@@ -335,11 +335,11 @@
 				ASSETCATALOG_COMPILER_INCLUDE_ALL_APPICON_ASSETS = YES;
 				CODE_SIGN_STYLE = Automatic;
 				CURRENT_PROJECT_VERSION = 1;
-				DEVELOPMENT_ASSET_PATHS = "\"harita/Preview Content\"";
+				DEVELOPMENT_ASSET_PATHS = "\"ilRadar/Preview Content\"";
 				DEVELOPMENT_TEAM = "";
 				ENABLE_PREVIEWS = YES;
 				GENERATE_INFOPLIST_FILE = YES;
-				INFOPLIST_KEY_CFBundleDisplayName = "İlRadar";
+				INFOPLIST_KEY_CFBundleDisplayName = "ilRadar";
 				INFOPLIST_KEY_UIApplicationSceneManifest_Generation = YES;
 				INFOPLIST_KEY_UIApplicationSupportsIndirectInputEvents = YES;
 				INFOPLIST_KEY_UILaunchScreen_Generation = YES;
@@ -351,7 +351,7 @@
 				);
 				MARKETING_VERSION = 1.0;
 				PRODUCT_BUNDLE_IDENTIFIER = com.usame.harita;
-				PRODUCT_NAME = "İlRadar";
+				PRODUCT_NAME = "ilRadar";
 				SWIFT_EMIT_LOC_STRINGS = YES;
 				SWIFT_VERSION = 5.0;
 				TARGETED_DEVICE_FAMILY = "1,2";
@@ -361,7 +361,7 @@
 /* End XCBuildConfiguration section */
 
 /* Begin XCConfigurationList section */
-		5E8334C630AC6C4F00F7D824 /* Build configuration list for PBXProject "harita" */ = {
+		5E8334C630AC6C4F00F7D824 /* Build configuration list for PBXProject "ilRadar" */ = {
 			isa = XCConfigurationList;
 			buildConfigurations = (
 				5E8334D730AC6C5400F7D824 /* Debug */,
@@ -370,7 +370,7 @@
 			defaultConfigurationIsVisible = 0;
 			defaultConfigurationName = Release;
 		};
-		5E8334D930AC6C5400F7D824 /* Build configuration list for PBXNativeTarget "harita" */ = {
+		5E8334D930AC6C5400F7D824 /* Build configuration list for PBXNativeTarget "ilRadar" */ = {
 			isa = XCConfigurationList;
 			buildConfigurations = (
 				5E8334DA30AC6C5400F7D824 /* Debug */,

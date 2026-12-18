@@ -1,6 +1,6 @@
-<img src="harita/Assets.xcassets/AppIcon.appiconset/AppIcon.png" alt="İlRadar app icon" width="88" align="right">
+<img src="ilRadar/Assets.xcassets/AppIcon.appiconset/AppIcon.png" alt="ilRadar app icon" width="88" align="right">
 
-# İlRadar
+# ilRadar
 
 A SwiftUI geography game for iOS. Learn the 81 provinces of Türkiye through alternating name and license plate questions on an interactive map, then explore the world on a rotatable, zoomable globe. Play at your own pace, race a 60-second timer or use historical clues to identify a province.
 
@@ -26,19 +26,19 @@ Choose a mode from the top menu, read the prompt and tap the correct province or
 ## Run in Xcode
 
 1. Clone this repository or extract the ZIP from **Code → Download ZIP**.
-2. Open [harita.xcodeproj](harita.xcodeproj) in Xcode on macOS.
-3. Select the **harita** scheme and an iPhone simulator running iOS 17.5 or later.
+2. Open [ilRadar.xcodeproj](ilRadar.xcodeproj) in Xcode on macOS.
+3. Select the **ilRadar** scheme and an iPhone simulator running iOS 17.5 or later.
 4. Press **⌘R** to build and run.
 
 For a physical device, choose your development team under **Signing & Capabilities** and set a unique bundle identifier.
 
 ## How the map works
 
-[TurkeyGeoJSONLoader.swift](harita/TurkeyGeoJSONLoader.swift) reads the bundled [province boundaries](harita/tr-cities.geojson) with MapKit and normalizes the coordinates. [TurkeyMapView.swift](harita/TurkeyMapView.swift) draws the map and handles touches, zoom and pan.
+[TurkeyGeoJSONLoader.swift](ilRadar/TurkeyGeoJSONLoader.swift) reads the bundled [province boundaries](ilRadar/tr-cities.geojson) with MapKit and normalizes the coordinates. [TurkeyMapView.swift](ilRadar/TurkeyMapView.swift) draws the map and handles touches, zoom and pan.
 
-[WorldGeoJSONLoader.swift](harita/WorldGeoJSONLoader.swift) loads the bundled [world boundaries](harita/world-countries.geojson). [WorldGlobeView.swift](harita/WorldGlobeView.swift) projects longitude and latitude onto an interactive globe and handles rotation, zoom and country selection.
+[WorldGeoJSONLoader.swift](ilRadar/WorldGeoJSONLoader.swift) loads the bundled [world boundaries](ilRadar/world-countries.geojson). [WorldGlobeView.swift](ilRadar/WorldGlobeView.swift) projects longitude and latitude onto an interactive globe and handles rotation, zoom and country selection.
 
-[GameEngine.swift](harita/GameEngine.swift) manages rounds, scoring, lives and the timer. [Models.swift](harita/Models.swift) defines the provinces, clues and passport records. [ContentView.swift](harita/ContentView.swift) brings the map, prompts and score display together.
+[GameEngine.swift](ilRadar/GameEngine.swift) manages rounds, scoring, lives and the timer. [Models.swift](ilRadar/Models.swift) defines the provinces, clues and passport records. [ContentView.swift](ilRadar/ContentView.swift) brings the map, prompts and score display together.
 
 ## Map data
 
