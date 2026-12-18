@@ -2,15 +2,15 @@
 
 # İlRadar
 
-A SwiftUI geography game for iOS. Learn the 81 provinces of Türkiye on an interactive map, then explore the world on a rotatable, zoomable globe. Play at your own pace, race a 60-second timer or use historical clues to identify a province.
+A SwiftUI geography game for iOS. Learn the 81 provinces of Türkiye through alternating name and license plate questions on an interactive map, then explore the world on a rotatable, zoomable globe. Play at your own pace, race a 60-second timer or use historical clues to identify a province.
 
 The game interface is in Turkish. [Türkçe proje açıklaması](README.tr.md)
 
 ## Screenshots
 
-| 81 Provinces | Blind Map | Mastery Passport |
-| :---: | :---: | :---: |
-| ![Color-coded map with Kayseri as the target](docs/screenshots/map.jpg) | ![Find Bitlis using province outlines alone](docs/screenshots/blind.jpg) | ![Regional progress and personal records](docs/screenshots/passport.jpg) |
+| Türkiye | Mastery Passport |
+| :---: | :---: |
+| ![Color-coded map with Kayseri as the target](docs/screenshots/map.jpg) | ![Regional progress and personal records](docs/screenshots/passport.jpg) |
 
 ## Play
 
@@ -18,14 +18,10 @@ Choose a mode from the top menu, read the prompt and tap the correct province or
 
 | Mode | Challenge |
 | --- | --- |
-| 81 İl | Find each province by name. |
-| Plaka Avı | Match a vehicle registration code to its province. |
-| Kör Harita | Read the boundaries without regional colors. |
-| Dedektif | Solve geographic clues. |
-| Kültür & Miras | Identify places from cultural and historical clues. |
-| 60sn Blitz | Score as many points as possible in one minute. |
-| 3 Can | Keep your streak going with three lives. |
-| Dünya Ülke | Find countries and territories by rotating and zooming the interactive globe. |
+| Türkiye | Alternate between province names and license plate codes to find all 81 provinces in a single round. |
+| Dünya | Find countries and territories by rotating and zooming the interactive globe. |
+| Dedektif | Alternate between geographic clues and cultural or historical clues. |
+| Meydan Okuma | Choose 60 Saniye to race against the clock, or 3 Can to protect a three-life streak. |
 
 ## Run in Xcode
 

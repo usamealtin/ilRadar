@@ -22,6 +22,7 @@ final class GameEngine {
     var feedbackBanner: String?
 
     private var timer: Timer?
+    private var nextPromptUsesAlternate = false
     private let passport: PassportStore
 
     init(passport: PassportStore) {
@@ -32,6 +33,7 @@ final class GameEngine {
     func startNewGame(mode: GameMode) {
         timer?.invalidate()
         self.mode = mode
+        self.nextPromptUsesAlternate = false
         self.foundIDs = []
         self.lastFoundID = nil
         self.wrongFlashID = nil
@@ -44,7 +46,7 @@ final class GameEngine {
 
         if mode == .blitz {
             isWaitingToStart = true
-            promptBadge = "60SN BLİTZ"
+            promptBadge = "60 SANİYE"
             promptTitle = "Başlamak için haritaya dokun"
             currentTarget = nil
         } else {
@@ -81,21 +83,30 @@ final class GameEngine {
     func updatePrompt() {
         guard let t = currentTarget else { return }
         switch mode {
-        case .classic, .blindMap, .survival:
+        case .classic:
+            if nextPromptUsesAlternate {
+                promptBadge = "PLAKADAN BUL"
+                promptTitle = "\(t.plateString) Plakalı İl"
+            } else {
+                promptBadge = "İLİ BUL"
+                promptTitle = t.name
+            }
+            nextPromptUsesAlternate.toggle()
+        case .survival:
             promptBadge = "HARİTADA BUL"
             promptTitle = t.name
         case .blitz:
-            promptBadge = "60SN BLİTZ"
+            promptBadge = "60 SANİYE"
             promptTitle = t.name
-        case .plateHunt:
-            promptBadge = "PLAKA AVI"
-            promptTitle = "\(t.plateString) Plakalı İl"
         case .detective:
-            promptBadge = "İPUCUNDAN BUL"
-            promptTitle = t.clue
-        case .heritage:
-            promptBadge = "KÜLTÜR & MİRAS"
-            promptTitle = t.heritage
+            if nextPromptUsesAlternate {
+                promptBadge = "KÜLTÜR & MİRAS"
+                promptTitle = t.heritage
+            } else {
+                promptBadge = "COĞRAFİ İPUCU"
+                promptTitle = t.clue
+            }
+            nextPromptUsesAlternate.toggle()
         case .worldCountry:
             promptBadge = "HEDEF ÜLKE"
             promptTitle = t.name

@@ -6,7 +6,6 @@ struct TurkeyMapView: View {
     let foundIDs: Set<Int>
     let wrongFlashID: Int?
     let highlightedID: Int?
-    let isBlindMode: Bool
     let isTapMode: Bool
     let onProvinceTap: (Province) -> Void
 
@@ -74,7 +73,6 @@ struct TurkeyMapView: View {
                                     if isWrong { return .red.opacity(0.85) }
                                     if isHighlighted { return province.region.color }
                                     if isFound { return province.region.color.opacity(0.82) }
-                                    if isBlindMode { return Color.white.opacity(0.10) }
                                     return province.region.color.opacity(0.24)
                                 }()
 

@@ -27,28 +27,56 @@ enum TurkeyRegion: String, CaseIterable, Identifiable, Codable {
 }
 
 // MARK: - Tamamen Dokunmatik Oyun Modları
-enum GameMode: String, CaseIterable, Identifiable {
-    case classic = "81 İl"
-    case plateHunt = "Plaka Avı"
-    case blindMap = "Kör Harita"
+enum GameModeGroup: String, CaseIterable, Identifiable {
+    case turkey = "Türkiye"
+    case world = "Dünya"
     case detective = "Dedektif"
-    case heritage = "Kültür & Miras"
-    case blitz = "60sn Blitz"
-    case survival = "3 Can"
-    case worldCountry = "Dünya Ülke"
+    case challenge = "Meydan Okuma"
 
     var id: String { rawValue }
 
     var icon: String {
         switch self {
-        case .classic: return "map.fill"
-        case .plateHunt: return "number.square.fill"
-        case .blindMap: return "eye.slash.fill"
+        case .turkey: return "map.fill"
+        case .world: return "globe.americas.fill"
         case .detective: return "magnifyingglass"
-        case .heritage: return "building.columns.fill"
+        case .challenge: return "trophy.fill"
+        }
+    }
+
+    var modes: [GameMode] {
+        switch self {
+        case .turkey: return [.classic]
+        case .world: return [.worldCountry]
+        case .detective: return [.detective]
+        case .challenge: return [.blitz, .survival]
+        }
+    }
+}
+
+enum GameMode: String, CaseIterable, Identifiable {
+    case classic = "Türkiye"
+    case worldCountry = "Dünya"
+    case detective = "Dedektif"
+    case blitz = "60 Saniye"
+    case survival = "3 Can"
+
+    var id: String { rawValue }
+
+    var group: GameModeGroup {
+        switch self {
+        case .classic: return .turkey
+        case .worldCountry: return .world
+        case .detective: return .detective
+        case .blitz, .survival: return .challenge
+        }
+    }
+
+    var icon: String {
+        switch self {
         case .blitz: return "bolt.fill"
         case .survival: return "heart.fill"
-        case .worldCountry: return "globe.americas.fill"
+        default: return group.icon
         }
     }
 

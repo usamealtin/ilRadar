@@ -4,19 +4,19 @@
 
 ## Ekran görüntüleri
 
-| 81 İl | Kör Harita | Ustalık Pasaportu |
-| :---: | :---: | :---: |
-| ![Kayseri hedefli renkli il haritası](docs/screenshots/map.jpg) | ![Bölge renkleri olmadan Bitlis’i bulma turu](docs/screenshots/blind.jpg) | ![Bölgesel ilerleme ve kişisel rekorlar](docs/screenshots/passport.jpg) |
+| Türkiye | Ustalık Pasaportu |
+| :---: | :---: |
+| ![Kayseri hedefli renkli il haritası](docs/screenshots/map.jpg) | ![Bölgesel ilerleme ve kişisel rekorlar](docs/screenshots/passport.jpg) |
 
 ---
 
 ## ✨ Öne Çıkan Özellikler
 
-* **8 Farklı Oyun Modu:** Klasik keşiften zamana karşı yarışa, gizli haritadan coğrafi ve kültürel ipuçlarına kadar çeşitlenen modlar.
-* **Dünya Ülke Modu:** Döndürülebilen ve yakınlaştırılabilen 3B kürede hedef ülkeleri bul, doğru ve hatalı seçimlere anında geri bildirim al. Dünya modu bulunan ülke sayısını oyun sırasında gösterir.
+* **4 Ana Oyun Modu:** Türkiye, Dünya, Dedektif ve Meydan Okuma. Meydan Okuma altında 60 Saniye ve 3 Can seçenekleri bulunur.
+* **Dünya Modu:** Döndürülebilen ve yakınlaştırılabilen 3B kürede hedef ülkeleri bul, doğru ve hatalı seçimlere anında geri bildirim al. Dünya modu bulunan ülke sayısını oyun sırasında gösterir.
 * **Klavyesiz, Harita Odaklı Etkileşim:** Tüm oyun akışı harita üzerinde dokunma, yakınlaştırma (pinch) ve kaydırma (pan) hareketleriyle yönetilir.
 * **Önbellekli & GPU Hızlandırmalı Vektör Harita:** `tr-cities.geojson` verisinden üretilen 81 il sınır yolu önbelleğe alınır; yakınlaştırma ve kaydırma işlemleri GPU matris dönüşümleriyle akıcı şekilde işlenir.
-* **Ustalık Pasaportu (`PassportStore`):** Uzmanlaşılan illeri (`X/81`), bölge bazlı ilerlemeleri, en iyi 60 saniye Blitz skorunu ve en uzun 3 Can serisini takip eder.
+* **Ustalık Pasaportu (`PassportStore`):** Uzmanlaşılan illeri (`X/81`), bölge bazlı ilerlemeleri, en iyi 60 saniye skorunu ve en uzun 3 Can serisini takip eder.
 * **Dokunsal Geri Bildirim (Haptics):** Seçim ve etkileşimlerde sistem titreşimleri (`UISelectionFeedbackGenerator`, `UIImpactFeedbackGenerator`, `UINotificationFeedbackGenerator`) kullanılarak fiziksel bir kontrol hissi sunulur.
 * **Koyu Tema & Buzlu Cam (Glassmorphism) Arayüz:** Haritayı merkeze alan koyu lacivert gradyan zemin, yarı saydam hedef kartı ve üst çubukta merkezi oyun modu menüsü yer alır.
 
@@ -26,14 +26,10 @@
 
 | Mod | Açıklama | Odak |
 | :--- | :--- | :--- |
-| **81 İl** | 81 ilin tamamını haritada bulma modu. | Kapsamlı keşif ve seri (combo) |
-| **Plaka Avı** | Verilen plaka kodundan ilgili ili haritada bulma modu. | Plaka bilgisi ve hız |
-| **Kör Harita** | Bölge renkleri gizlenerek yalnızca il sınırları üzerinden tahmin yapma modu. | Sınır geometrisi ve konum hafızası |
-| **Dedektif** | Coğrafi ipuçlarından yola çıkarak doğru ili yakalama modu. | Coğrafi akıl yürütme |
-| **Kültür & Miras** | Tarihi ve kültürel ipuçlarından yola çıkarak ili bulma modu. | Kültür ve tarih bilgisi |
-| **60sn Blitz** | 60 saniye içinde haritaya dokunarak en yüksek skora ulaşma modu. | Hız ve refleks |
-| **3 Can** | Sınırlı can hakkıyla (3 hata hakkı) kesintisiz ilerleme modu. | Doğruluk ve risk yönetimi |
-| **Dünya Ülke** | Küreyi döndürerek ve yakınlaştırarak hedef ülkeyi bul. | Dünya coğrafyası |
+| **Türkiye** | 81 ili dönüşümlü il adı ve plaka kodu sorularıyla tek turda bul. | İl konumu ve plaka bilgisi |
+| **Dünya** | Küreyi döndürerek ve yakınlaştırarak hedef ülkeyi bul. | Dünya coğrafyası |
+| **Dedektif** | Dönüşümlü coğrafi, tarihi ve kültürel ipuçlarından ili bul. | Coğrafya ve kültür bilgisi |
+| **Meydan Okuma** | 60 Saniye ile süreye karşı yarış veya 3 Can ile serini koru. | Hız ve doğruluk |
 
 ---
 

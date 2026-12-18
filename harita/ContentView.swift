@@ -43,7 +43,6 @@ struct ContentView: View {
                                 foundIDs: engine.foundIDs,
                                 wrongFlashID: engine.wrongFlashID,
                                 highlightedID: engine.lastFoundID,
-                                isBlindMode: engine.mode == .blindMap,
                                 isTapMode: true
                             ) { province in
                                 engine.handleMapTap(province)
@@ -86,7 +85,7 @@ struct ContentView: View {
                                     .font(.system(size: 32))
                                     .foregroundStyle(.cyan)
 
-                                Text("60 Saniye Blitz")
+                                Text("60 Saniye")
                                     .font(.headline.bold())
                                     .foregroundStyle(.white)
 
@@ -218,33 +217,29 @@ struct ContentView: View {
 
     private var modeSelectorMenu: some View {
         Menu {
-            ForEach(GameMode.allCases) { item in
-                let isSelected = item == engine.mode
-
-                Button {
-                    UISelectionFeedbackGenerator().selectionChanged()
-
-                    if item != engine.mode {
-                        engine.startNewGame(mode: item)
-
-                        if item.rawValue == "Dünya Ülke" {
-                            hasOpenedWorld = true
-                            pickNextWorldTarget()
+            ForEach(GameModeGroup.allCases) { group in
+                if group == .challenge {
+                    Menu {
+                        ForEach(group.modes) { mode in
+                            modeMenuButton(mode)
                         }
+                    } label: {
+                        Label(
+                            engine.mode.group == group ? "✓ \(group.rawValue)" : group.rawValue,
+                            systemImage: group.icon
+                        )
                     }
-                } label: {
-                    Text(isSelected ? "✓ \(item.rawValue)" : item.rawValue)
-                    Text(modeDescription(for: item))
-                    Image(systemName: item.icon)
+                } else if let mode = group.modes.first {
+                    modeMenuButton(mode)
                 }
             }
         } label: {
             HStack(spacing: 6) {
-                Image(systemName: engine.mode.icon)
+                Image(systemName: engine.mode.group.icon)
                     .font(.caption.bold())
                     .foregroundStyle(.cyan)
 
-                Text(engine.mode.rawValue)
+                Text(engine.mode.group.rawValue)
                     .font(.subheadline.bold())
                     .foregroundStyle(.white)
 
@@ -262,18 +257,29 @@ struct ContentView: View {
         }
     }
 
+    private func modeMenuButton(_ mode: GameMode) -> some View {
+        Button {
+            guard mode != engine.mode else { return }
+            UISelectionFeedbackGenerator().selectionChanged()
+            engine.startNewGame(mode: mode)
+
+            if mode.isWorldGlobeMode {
+                hasOpenedWorld = true
+                pickNextWorldTarget()
+            }
+        } label: {
+            Text(engine.mode == mode ? "✓ \(mode.rawValue)" : mode.rawValue)
+            Text(modeDescription(for: mode))
+            Image(systemName: mode.icon)
+        }
+    }
+
     private func modeDescription(for mode: GameMode) -> String {
         switch mode {
         case .classic:
-            return "81 ilin tamamını haritada bul"
-        case .plateHunt:
-            return "Verilen plaka kodundan ili bul"
-        case .blindMap:
-            return "Bölge renkleri gizli, sadece sınırlar"
+            return "81 ili isim ve plaka sorularıyla keşfet"
         case .detective:
-            return "Coğrafi ipucundan doğru ili yakala"
-        case .heritage:
-            return "Tarihi ve kültürel mirastan ili bul"
+            return "Coğrafi, tarihi ve kültürel ipuçlarından ili bul"
         case .blitz:
             return "60 saniye içinde en yüksek skoru yap"
         case .survival:
@@ -296,7 +302,7 @@ struct ContentView: View {
                         : engine.promptTitle
                 )
                 .font(
-                    engine.mode == .detective || engine.mode == .heritage
+                    engine.mode == .detective
                         ? .caption.bold()
                         : .headline.bold()
                 )
@@ -478,7 +484,7 @@ struct PassportView: View {
                     }
 
                     HStack {
-                        Text("En İyi 60sn Blitz Skoru")
+                        Text("En İyi 60 Saniye Skoru")
                         Spacer()
                         Text("\(passport.bestBlitzScore)")
                             .bold()
