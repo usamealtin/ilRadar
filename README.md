@@ -2,7 +2,7 @@
 
 # İlRadar
 
-A SwiftUI geography game for iOS. Find all 81 provinces of Türkiye by tapping an interactive map. Play at your own pace, race a 60-second timer or use historical clues to identify a province.
+A SwiftUI geography game for iOS. Learn the 81 provinces of Türkiye on an interactive map, then explore the world on a rotatable, zoomable globe. Play at your own pace, race a 60-second timer or use historical clues to identify a province.
 
 The game interface is in Turkish. [Türkçe proje açıklaması](README.tr.md)
 
@@ -14,7 +14,7 @@ The game interface is in Turkish. [Türkçe proje açıklaması](README.tr.md)
 
 ## Play
 
-Choose a mode, read the prompt and tap a province. Pinch to zoom and drag to pan. The passport tracks the provinces you have mastered, your best Blitz score and your longest survival streak on the device.
+Choose a mode from the top menu, read the prompt and tap the correct province or country. Pinch to zoom, drag to pan the Türkiye map or rotate the globe. The passport tracks mastered Turkish provinces, your best Blitz score and your longest survival streak on the device. World mode shows the number of countries found during the current game.
 
 | Mode | Challenge |
 | --- | --- |
@@ -25,6 +25,7 @@ Choose a mode, read the prompt and tap a province. Pinch to zoom and drag to pan
 | Kültür & Miras | Identify places from cultural and historical clues. |
 | 60sn Blitz | Score as many points as possible in one minute. |
 | 3 Can | Keep your streak going with three lives. |
+| Dünya Ülke | Find countries and territories by rotating and zooming the interactive globe. |
 
 ## Run in Xcode
 
@@ -39,4 +40,10 @@ For a physical device, choose your development team under **Signing & Capabiliti
 
 [TurkeyGeoJSONLoader.swift](harita/TurkeyGeoJSONLoader.swift) reads the bundled [province boundaries](harita/tr-cities.geojson) with MapKit and normalizes the coordinates. [TurkeyMapView.swift](harita/TurkeyMapView.swift) draws the map and handles touches, zoom and pan.
 
+[WorldGeoJSONLoader.swift](harita/WorldGeoJSONLoader.swift) loads the bundled [world boundaries](harita/world-countries.geojson). [WorldGlobeView.swift](harita/WorldGlobeView.swift) projects longitude and latitude onto an interactive globe and handles rotation, zoom and country selection.
+
 [GameEngine.swift](harita/GameEngine.swift) manages rounds, scoring, lives and the timer. [Models.swift](harita/Models.swift) defines the provinces, clues and passport records. [ContentView.swift](harita/ContentView.swift) brings the map, prompts and score display together.
+
+## Map data
+
+The world map uses Natural Earth’s 1:50m Admin 0 dataset (242 country and territory features). [Made with Natural Earth](https://www.naturalearthdata.com/) · [Terms of use](https://www.naturalearthdata.com/about/terms-of-use/). Both maps are bundled with the app.

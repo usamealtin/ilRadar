@@ -5,11 +5,21 @@ struct ContentView: View {
     @State private var passport: PassportStore
     @State private var engine: GameEngine
     @State private var showPassport = false
+    @State private var hasOpenedWorld = false
+
+    @State private var worldCountries = WorldGeoJSONLoader.loadCountries()
+    @State private var worldFoundIDs: Set<String> = []
+    @State private var worldWrongFlashID: String? = nil
+    @State private var worldTargetCountry: WorldCountry? = nil
 
     init() {
         let store = PassportStore()
         _passport = State(initialValue: store)
         _engine = State(initialValue: GameEngine(passport: store))
+    }
+
+    private var isWorldMode: Bool {
+        engine.mode.isWorldGlobeMode
     }
 
     var body: some View {
@@ -26,28 +36,47 @@ struct ContentView: View {
                 .ignoresSafeArea()
 
                 VStack(spacing: 10) {
-                    // Merkez: Genişletilmiş Vektörel Harita + Köşede Yüzen Hedef Kartı
                     ZStack(alignment: .topLeading) {
-                        TurkeyMapView(
-                            provinces: TurkeyData.provinces,
-                            foundIDs: engine.foundIDs,
-                            wrongFlashID: engine.wrongFlashID,
-                            highlightedID: engine.lastFoundID,
-                            isBlindMode: engine.mode == .blindMap,
-                            isTapMode: true
-                        ) { province in
-                            engine.handleMapTap(province)
+                        if !isWorldMode {
+                            TurkeyMapView(
+                                provinces: TurkeyData.provinces,
+                                foundIDs: engine.foundIDs,
+                                wrongFlashID: engine.wrongFlashID,
+                                highlightedID: engine.lastFoundID,
+                                isBlindMode: engine.mode == .blindMap,
+                                isTapMode: true
+                            ) { province in
+                                engine.handleMapTap(province)
+                            }
+                            .frame(maxWidth: .infinity, maxHeight: .infinity)
                         }
-                        .frame(maxWidth: .infinity, maxHeight: .infinity)
 
-                        // Sol Üst Köşede Yüzen Hedef Şehir Kartı
+                        if hasOpenedWorld {
+                            WorldGlobeView(
+                                countries: worldCountries,
+                                foundIDs: worldFoundIDs,
+                                targetID: worldTargetCountry?.id,
+                                wrongFlashID: worldWrongFlashID
+                            ) { tappedCountry in
+                                handleWorldCountryTap(tappedCountry)
+                            }
+                            .frame(maxWidth: .infinity, maxHeight: .infinity)
+                            .opacity(isWorldMode ? 1 : 0)
+                            .allowsHitTesting(isWorldMode)
+                            .accessibilityHidden(!isWorldMode)
+                        }
+
                         floatingTargetCard
                             .padding(10)
 
-                        // Blitz Bekleme Ekranı Uyarısı
-                        if engine.mode == .blitz && engine.isWaitingToStart {
+                        if !isWorldMode && engine.mode == .blitz && engine.isWaitingToStart {
                             Color.black.opacity(0.42)
-                                .clipShape(RoundedRectangle(cornerRadius: 20, style: .continuous))
+                                .clipShape(
+                                    RoundedRectangle(
+                                        cornerRadius: 20,
+                                        style: .continuous
+                                    )
+                                )
                                 .onTapGesture {
                                     engine.triggerBlitzStart()
                                 }
@@ -56,32 +85,45 @@ struct ContentView: View {
                                 Image(systemName: "hand.tap.fill")
                                     .font(.system(size: 32))
                                     .foregroundStyle(.cyan)
+
                                 Text("60 Saniye Blitz")
                                     .font(.headline.bold())
                                     .foregroundStyle(.white)
+
                                 Text("Başlamak için haritaya dokun")
                                     .font(.subheadline)
                                     .foregroundStyle(.white.opacity(0.8))
                             }
                             .padding(20)
-                            .background(.ultraThinMaterial, in: RoundedRectangle(cornerRadius: 20))
+                            .background(
+                                .ultraThinMaterial,
+                                in: RoundedRectangle(cornerRadius: 20)
+                            )
                             .frame(maxWidth: .infinity, maxHeight: .infinity)
                             .allowsHitTesting(false)
                         }
 
-                        // Sağ Alt Köşede Hızlı Geri Bildirim Kapsülü
                         if let banner = engine.feedbackBanner {
                             VStack {
                                 Spacer()
+
                                 HStack {
                                     Spacer()
+
                                     Text(banner)
                                         .font(.caption.bold())
                                         .padding(.horizontal, 12)
                                         .padding(.vertical, 7)
-                                        .background(.ultraThinMaterial, in: Capsule())
+                                        .background(
+                                            .ultraThinMaterial,
+                                            in: Capsule()
+                                        )
                                         .overlay(
-                                            Capsule().strokeBorder(.white.opacity(0.2), lineWidth: 1)
+                                            Capsule()
+                                                .strokeBorder(
+                                                    .white.opacity(0.2),
+                                                    lineWidth: 1
+                                                )
                                         )
                                         .foregroundStyle(.white)
                                 }
@@ -92,7 +134,6 @@ struct ContentView: View {
                         }
                     }
 
-                    // Alt İstatistik Barı
                     statsBar
                 }
                 .padding(.horizontal, 12)
@@ -102,13 +143,13 @@ struct ContentView: View {
             .navigationBarTitleDisplayMode(.inline)
             .toolbarColorScheme(.dark, for: .navigationBar)
             .toolbar {
-                // Sol: Ustalık Pasaportu
                 ToolbarItem(placement: .topBarLeading) {
                     Button {
                         showPassport = true
                     } label: {
                         HStack(spacing: 4) {
                             Image(systemName: "globe.europe.africa.fill")
+
                             Text("\(passport.masteredIDs.count)/81")
                                 .font(.caption.bold())
                         }
@@ -116,15 +157,18 @@ struct ContentView: View {
                     }
                 }
 
-                // ÖĞRETİCİ NOT 1: .principal yerleşimi menüyü üst barın tam ortasına oturtur
                 ToolbarItem(placement: .principal) {
                     modeSelectorMenu
                 }
 
-                // Sağ: Mevcut Oyunu Sıfırla
                 ToolbarItem(placement: .topBarTrailing) {
                     Button {
-                        engine.startNewGame(mode: engine.mode)
+                        if isWorldMode {
+                            worldFoundIDs.removeAll()
+                            pickNextWorldTarget()
+                        } else {
+                            engine.startNewGame(mode: engine.mode)
+                        }
                     } label: {
                         Image(systemName: "arrow.counterclockwise")
                             .foregroundStyle(.white)
@@ -142,20 +186,53 @@ struct ContentView: View {
         .preferredColorScheme(.dark)
     }
 
-    // MARK: - Tek Kapsül + Açılır Oyun Modu Menüsü
+    private func pickNextWorldTarget() {
+        let remaining = worldCountries.filter {
+            !worldFoundIDs.contains($0.id)
+        }
+
+        worldTargetCountry = remaining.randomElement()
+            ?? worldCountries.randomElement()
+    }
+
+    private func handleWorldCountryTap(_ tapped: WorldCountry) {
+        guard let target = worldTargetCountry else { return }
+
+        if tapped.id == target.id {
+            worldFoundIDs.insert(tapped.id)
+            UINotificationFeedbackGenerator()
+                .notificationOccurred(.success)
+            pickNextWorldTarget()
+        } else {
+            worldWrongFlashID = tapped.id
+            UINotificationFeedbackGenerator()
+                .notificationOccurred(.error)
+
+            DispatchQueue.main.asyncAfter(deadline: .now() + 0.35) {
+                if worldWrongFlashID == tapped.id {
+                    worldWrongFlashID = nil
+                }
+            }
+        }
+    }
+
     private var modeSelectorMenu: some View {
         Menu {
             ForEach(GameMode.allCases) { item in
-                let isSelected = (item == engine.mode)
+                let isSelected = item == engine.mode
 
                 Button {
                     UISelectionFeedbackGenerator().selectionChanged()
+
                     if item != engine.mode {
                         engine.startNewGame(mode: item)
+
+                        if item.rawValue == "Dünya Ülke" {
+                            hasOpenedWorld = true
+                            pickNextWorldTarget()
+                        }
                     }
                 } label: {
-                    // ÖĞRETİCİ NOT 2: Menu içindeki Button'a iki Text verildiğinde
-                    // iOS ikincisini otomatik olarak gri alt açıklama (subtitle) yapar.
                     Text(isSelected ? "✓ \(item.rawValue)" : item.rawValue)
                     Text(modeDescription(for: item))
                     Image(systemName: item.icon)
@@ -187,33 +264,54 @@ struct ContentView: View {
 
     private func modeDescription(for mode: GameMode) -> String {
         switch mode {
-        case .classic: return "81 ilin tamamını haritada bul"
-        case .plateHunt: return "Verilen plaka kodundan ili bul"
-        case .blindMap: return "Bölge renkleri gizli, sadece sınırlar"
-        case .detective: return "Coğrafi ipucundan doğru ili yakala"
-        case .heritage: return "Tarihi ve kültürel mirastan ili bul"
-        case .blitz: return "60 saniye içinde en yüksek skoru yap"
-        case .survival: return "Sadece 3 hata hakkıyla ilerle"
+        case .classic:
+            return "81 ilin tamamını haritada bul"
+        case .plateHunt:
+            return "Verilen plaka kodundan ili bul"
+        case .blindMap:
+            return "Bölge renkleri gizli, sadece sınırlar"
+        case .detective:
+            return "Coğrafi ipucundan doğru ili yakala"
+        case .heritage:
+            return "Tarihi ve kültürel mirastan ili bul"
+        case .blitz:
+            return "60 saniye içinde en yüksek skoru yap"
+        case .survival:
+            return "Sadece 3 hata hakkıyla ilerle"
+        default:
+            return "Dünya haritasında ülkeyi bul"
         }
     }
 
-    // MARK: - Köşedeki Yüzen Hedef Kartı
     private var floatingTargetCard: some View {
         HStack(spacing: 10) {
             VStack(alignment: .leading, spacing: 2) {
-                Text(engine.promptBadge)
+                Text(isWorldMode ? "HEDEF ÜLKE" : engine.promptBadge)
                     .font(.system(size: 10, weight: .bold))
                     .foregroundStyle(.cyan)
 
-                Text(engine.promptTitle)
-                    .font(engine.mode == .detective || engine.mode == .heritage ? .caption.bold() : .headline.bold())
-                    .foregroundStyle(.white)
-                    .lineLimit(2)
+                Text(
+                    isWorldMode
+                        ? (worldTargetCountry?.name ?? "Ülke Seç")
+                        : engine.promptTitle
+                )
+                .font(
+                    engine.mode == .detective || engine.mode == .heritage
+                        ? .caption.bold()
+                        : .headline.bold()
+                )
+                .foregroundStyle(.white)
+                .lineLimit(2)
             }
 
-            if !engine.isGameOver && !(engine.mode == .blitz && engine.isWaitingToStart) {
+            if !engine.isGameOver
+                && !(engine.mode == .blitz && engine.isWaitingToStart) {
                 Button {
-                    engine.skipCurrent()
+                    if isWorldMode {
+                        pickNextWorldTarget()
+                    } else {
+                        engine.skipCurrent()
+                    }
                 } label: {
                     Image(systemName: "forward.fill")
                         .font(.caption.bold())
@@ -225,7 +323,10 @@ struct ContentView: View {
         }
         .padding(.horizontal, 12)
         .padding(.vertical, 8)
-        .background(.ultraThinMaterial, in: RoundedRectangle(cornerRadius: 14, style: .continuous))
+        .background(
+            .ultraThinMaterial,
+            in: RoundedRectangle(cornerRadius: 14, style: .continuous)
+        )
         .overlay(
             RoundedRectangle(cornerRadius: 14, style: .continuous)
                 .strokeBorder(.cyan.opacity(0.45), lineWidth: 1)
@@ -234,38 +335,83 @@ struct ContentView: View {
         .frame(maxWidth: 260, alignment: .leading)
     }
 
-    // MARK: - Alt İstatistik Barı
     private var statsBar: some View {
         HStack(spacing: 10) {
-            statPill(title: "BULUNAN", value: "\(engine.foundIDs.count)/81", color: .mint)
-            statPill(title: "SKOR", value: "\(engine.score)", color: .cyan)
+            statPill(
+                title: "BULUNAN",
+                value: isWorldMode
+                    ? "\(worldFoundIDs.count)/\(worldCountries.count)"
+                    : "\(engine.foundIDs.count)/81",
+                color: .mint
+            )
+
+            statPill(
+                title: "SKOR",
+                value: "\(engine.score)",
+                color: .cyan
+            )
 
             if engine.mode == .blitz {
-                statPill(title: "SÜRE", value: "\(engine.timeRemaining)s", color: engine.timeRemaining <= 10 ? .red : .orange)
+                statPill(
+                    title: "SÜRE",
+                    value: "\(engine.timeRemaining)s",
+                    color: engine.timeRemaining <= 10 ? .red : .orange
+                )
             } else if engine.mode == .survival {
-                statPill(title: "CAN", value: String(repeating: "❤️", count: max(0, engine.lives)), color: .pink)
+                statPill(
+                    title: "CAN",
+                    value: String(
+                        repeating: "❤️",
+                        count: max(0, engine.lives)
+                    ),
+                    color: .pink
+                )
             } else {
-                statPill(title: "SERİ", value: "x\(engine.combo)", color: .yellow)
+                statPill(
+                    title: "SERİ",
+                    value: "x\(engine.combo)",
+                    color: .yellow
+                )
             }
         }
     }
 
-    private func statPill(title: String, value: String, color: Color) -> some View {
+    private func statPill(
+        title: String,
+        value: String,
+        color: Color
+    ) -> some View {
         HStack(spacing: 6) {
             Text(title)
                 .font(.system(size: 10, weight: .bold))
                 .foregroundStyle(.white.opacity(0.55))
+
             Text(value)
-                .font(.system(size: 14, weight: .bold, design: .rounded))
+                .font(
+                    .system(
+                        size: 14,
+                        weight: .bold,
+                        design: .rounded
+                    )
+                )
                 .foregroundStyle(color)
         }
         .frame(maxWidth: .infinity)
         .padding(.vertical, 8)
-        .background(.white.opacity(0.06), in: RoundedRectangle(cornerRadius: 12, style: .continuous))
+        .background(
+            .white.opacity(0.06),
+            in: RoundedRectangle(
+                cornerRadius: 12,
+                style: .continuous
+            )
+        )
     }
 
     private var gameOverSheet: some View {
-        let shareText = "🧭 İlRadar (\(engine.mode.rawValue))\nSkor: \(engine.score) • Bulunan: \(engine.foundIDs.count)/81"
+        let shareText = """
+        🧭 İlRadar (\(engine.mode.rawValue))
+        Skor: \(engine.score) • Bulunan: \(engine.foundIDs.count)/81
+        """
 
         return VStack(spacing: 18) {
             Image(systemName: "trophy.fill")
@@ -275,16 +421,24 @@ struct ContentView: View {
             Text("Tur Tamamlandı!")
                 .font(.title2.bold())
 
-            Text("Skor: \(engine.score) • Bulunan İl: \(engine.foundIDs.count)/81")
-                .font(.subheadline)
-                .foregroundStyle(.secondary)
+            Text(
+                "Skor: \(engine.score) • Bulunan İl: \(engine.foundIDs.count)/81"
+            )
+            .font(.subheadline)
+            .foregroundStyle(.secondary)
 
             HStack(spacing: 12) {
                 ShareLink(item: shareText) {
-                    Label("Skoru Paylaş", systemImage: "square.and.arrow.up")
-                        .frame(maxWidth: .infinity)
-                        .padding(.vertical, 12)
-                        .background(.white.opacity(0.12), in: RoundedRectangle(cornerRadius: 12))
+                    Label(
+                        "Skoru Paylaş",
+                        systemImage: "square.and.arrow.up"
+                    )
+                    .frame(maxWidth: .infinity)
+                    .padding(.vertical, 12)
+                    .background(
+                        .white.opacity(0.12),
+                        in: RoundedRectangle(cornerRadius: 12)
+                    )
                 }
 
                 Button {
@@ -294,7 +448,10 @@ struct ContentView: View {
                         .bold()
                         .frame(maxWidth: .infinity)
                         .padding(.vertical, 12)
-                        .background(.cyan, in: RoundedRectangle(cornerRadius: 12))
+                        .background(
+                            .cyan,
+                            in: RoundedRectangle(cornerRadius: 12)
+                        )
                         .foregroundStyle(.black)
                 }
             }
@@ -304,7 +461,6 @@ struct ContentView: View {
     }
 }
 
-// MARK: - Ustalık Pasaportu Ekranı
 struct PassportView: View {
     let passport: PassportStore
     @Environment(\.dismiss) private var dismiss
@@ -320,12 +476,14 @@ struct PassportView: View {
                             .bold()
                             .foregroundStyle(.cyan)
                     }
+
                     HStack {
                         Text("En İyi 60sn Blitz Skoru")
                         Spacer()
                         Text("\(passport.bestBlitzScore)")
                             .bold()
                     }
+
                     HStack {
                         Text("En Uzun 3 Can Serisi")
                         Spacer()
@@ -336,23 +494,37 @@ struct PassportView: View {
 
                 Section("Bölge Bazlı Ustalık") {
                     ForEach(TurkeyRegion.allCases) { region in
-                        let regionProvinces = TurkeyData.provinces.filter { $0.region == region }
-                        let masteredCount = regionProvinces.filter { passport.masteredIDs.contains($0.id) }.count
+                        let regionProvinces = TurkeyData.provinces.filter {
+                            $0.region == region
+                        }
+
+                        let masteredCount = regionProvinces.filter {
+                            passport.masteredIDs.contains($0.id)
+                        }.count
 
                         VStack(alignment: .leading, spacing: 6) {
                             HStack {
                                 Circle()
                                     .fill(region.color)
                                     .frame(width: 10, height: 10)
+
                                 Text(region.rawValue)
                                     .font(.subheadline.bold())
+
                                 Spacer()
-                                Text("\(masteredCount)/\(regionProvinces.count)")
-                                    .font(.caption.bold())
-                                    .foregroundStyle(.secondary)
+
+                                Text(
+                                    "\(masteredCount)/\(regionProvinces.count)"
+                                )
+                                .font(.caption.bold())
+                                .foregroundStyle(.secondary)
                             }
-                            ProgressView(value: Double(masteredCount), total: Double(regionProvinces.count))
-                                .tint(region.color)
+
+                            ProgressView(
+                                value: Double(masteredCount),
+                                total: Double(regionProvinces.count)
+                            )
+                            .tint(region.color)
                         }
                         .padding(.vertical, 4)
                     }
@@ -368,7 +540,9 @@ struct PassportView: View {
             .navigationBarTitleDisplayMode(.inline)
             .toolbar {
                 ToolbarItem(placement: .topBarTrailing) {
-                    Button("Kapat") { dismiss() }
+                    Button("Kapat") {
+                        dismiss()
+                    }
                 }
             }
         }

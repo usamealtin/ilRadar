@@ -35,6 +35,7 @@ enum GameMode: String, CaseIterable, Identifiable {
     case heritage = "Kültür & Miras"
     case blitz = "60sn Blitz"
     case survival = "3 Can"
+    case worldCountry = "Dünya Ülke"
 
     var id: String { rawValue }
 
@@ -47,7 +48,12 @@ enum GameMode: String, CaseIterable, Identifiable {
         case .heritage: return "building.columns.fill"
         case .blitz: return "bolt.fill"
         case .survival: return "heart.fill"
+        case .worldCountry: return "globe.americas.fill"
         }
+    }
+
+    var isWorldGlobeMode: Bool {
+        self == .worldCountry
     }
 }
 

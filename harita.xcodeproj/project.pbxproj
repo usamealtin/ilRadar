@@ -16,6 +16,9 @@
 		5E8334E130AC71C000F7D824 /* GameEngine.swift in Sources */ = {isa = PBXBuildFile; fileRef = 5E8334E030AC71C000F7D824 /* GameEngine.swift */; };
 		5E8334E330AC78FE00F7D824 /* tr-cities.geojson in Resources */ = {isa = PBXBuildFile; fileRef = 5E8334E230AC78FE00F7D824 /* tr-cities.geojson */; };
 		5E8334E530AC793600F7D824 /* TurkeyGeoJSONLoader.swift in Sources */ = {isa = PBXBuildFile; fileRef = 5E8334E430AC793600F7D824 /* TurkeyGeoJSONLoader.swift */; };
+		A10100010000000000000001 /* WorldGlobeView.swift in Sources */ = {isa = PBXBuildFile; fileRef = A10100020000000000000001 /* WorldGlobeView.swift */; };
+		A10100030000000000000001 /* WorldGeoJSONLoader.swift in Sources */ = {isa = PBXBuildFile; fileRef = A10100040000000000000001 /* WorldGeoJSONLoader.swift */; };
+		A10100050000000000000001 /* world-countries.geojson in Resources */ = {isa = PBXBuildFile; fileRef = A10100060000000000000001 /* world-countries.geojson */; };
 /* End PBXBuildFile section */
 
 /* Begin PBXFileReference section */
@@ -27,8 +30,11 @@
 		5E8334DC30AC716A00F7D824 /* Models.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Models.swift; sourceTree = "<group>"; };
 		5E8334DE30AC719E00F7D824 /* TurkeyMapView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = TurkeyMapView.swift; sourceTree = "<group>"; };
 		5E8334E030AC71C000F7D824 /* GameEngine.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = GameEngine.swift; sourceTree = "<group>"; };
-		5E8334E230AC78FE00F7D824 /* tr-cities.geojson */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = text; name = "tr-cities.geojson"; path = "tr-cities.geojson"; sourceTree = "<group>"; };
+		5E8334E230AC78FE00F7D824 /* tr-cities.geojson */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = text; path = "tr-cities.geojson"; sourceTree = "<group>"; };
 		5E8334E430AC793600F7D824 /* TurkeyGeoJSONLoader.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = TurkeyGeoJSONLoader.swift; sourceTree = "<group>"; };
+		A10100020000000000000001 /* WorldGlobeView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = WorldGlobeView.swift; sourceTree = "<group>"; };
+		A10100040000000000000001 /* WorldGeoJSONLoader.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = WorldGeoJSONLoader.swift; sourceTree = "<group>"; };
+		A10100060000000000000001 /* world-countries.geojson */ = {isa = PBXFileReference; lastKnownFileType = text.json; path = "world-countries.geojson"; sourceTree = "<group>"; };
 /* End PBXFileReference section */
 
 /* Begin PBXFrameworksBuildPhase section */
@@ -70,6 +76,9 @@
 				5E8334E030AC71C000F7D824 /* GameEngine.swift */,
 				5E8334E230AC78FE00F7D824 /* tr-cities.geojson */,
 				5E8334E430AC793600F7D824 /* TurkeyGeoJSONLoader.swift */,
+				A10100020000000000000001 /* WorldGlobeView.swift */,
+				A10100040000000000000001 /* WorldGeoJSONLoader.swift */,
+				A10100060000000000000001 /* world-countries.geojson */,
 			);
 			path = harita;
 			sourceTree = "<group>";
@@ -140,6 +149,7 @@
 			isa = PBXResourcesBuildPhase;
 			buildActionMask = 2147483647;
 			files = (
+				A10100050000000000000001 /* world-countries.geojson in Resources */,
 				5E8334E330AC78FE00F7D824 /* tr-cities.geojson in Resources */,
 				5E8334D630AC6C5400F7D824 /* Preview Assets.xcassets in Resources */,
 				5E8334D330AC6C5400F7D824 /* Assets.xcassets in Resources */,
@@ -153,6 +163,8 @@
 			isa = PBXSourcesBuildPhase;
 			buildActionMask = 2147483647;
 			files = (
+				A10100010000000000000001 /* WorldGlobeView.swift in Sources */,
+				A10100030000000000000001 /* WorldGeoJSONLoader.swift in Sources */,
 				5E8334E530AC793600F7D824 /* TurkeyGeoJSONLoader.swift in Sources */,
 				5E8334E130AC71C000F7D824 /* GameEngine.swift in Sources */,
 				5E8334DD30AC716A00F7D824 /* Models.swift in Sources */,

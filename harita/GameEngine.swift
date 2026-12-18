@@ -96,6 +96,9 @@ final class GameEngine {
         case .heritage:
             promptBadge = "KÜLTÜR & MİRAS"
             promptTitle = t.heritage
+        case .worldCountry:
+            promptBadge = "HEDEF ÜLKE"
+            promptTitle = t.name
         }
     }
 
