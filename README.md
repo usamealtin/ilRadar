@@ -14,7 +14,7 @@ The game interface is in Turkish. [Türkçe proje açıklaması](README.tr.md)
 
 ## Play
 
-Choose a mode from the top menu, read the prompt and tap the correct province or country. Pinch to zoom, drag to pan the Türkiye map or rotate the globe. The passport tracks mastered Turkish provinces, your best Blitz score and your longest survival streak on the device. World mode shows the number of countries found during the current game.
+Choose a mode from the top menu, read the prompt and tap the correct province or country. Pinch to zoom, drag to pan the Türkiye map or rotate the globe. The passport tracks mastered Turkish provinces and world countries/territories, progress by region and continent, your best 60-second score and your longest three-life streak on the device. World mode shows the number of countries found during the current game.
 
 | Mode | Challenge |
 | --- | --- |

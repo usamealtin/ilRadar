@@ -16,7 +16,7 @@
 * **Dünya Modu:** Döndürülebilen ve yakınlaştırılabilen 3B kürede hedef ülkeleri bul, doğru ve hatalı seçimlere anında geri bildirim al. Dünya modu bulunan ülke sayısını oyun sırasında gösterir.
 * **Klavyesiz, Harita Odaklı Etkileşim:** Tüm oyun akışı harita üzerinde dokunma, yakınlaştırma (pinch) ve kaydırma (pan) hareketleriyle yönetilir.
 * **Önbellekli & GPU Hızlandırmalı Vektör Harita:** `tr-cities.geojson` verisinden üretilen 81 il sınır yolu önbelleğe alınır; yakınlaştırma ve kaydırma işlemleri GPU matris dönüşümleriyle akıcı şekilde işlenir.
-* **Ustalık Pasaportu (`PassportStore`):** Uzmanlaşılan illeri (`X/81`), bölge bazlı ilerlemeleri, en iyi 60 saniye skorunu ve en uzun 3 Can serisini takip eder.
+* **Ustalık Pasaportu (`PassportStore`):** Uzmanlaşılan illeri (`X/81`), dünya ülke ve bölgelerini, bölge ve kıta bazlı ilerlemeyi, en iyi 60 saniye skorunu ve en uzun 3 Can serisini cihazda kalıcı olarak takip eder.
 * **Dokunsal Geri Bildirim (Haptics):** Seçim ve etkileşimlerde sistem titreşimleri (`UISelectionFeedbackGenerator`, `UIImpactFeedbackGenerator`, `UINotificationFeedbackGenerator`) kullanılarak fiziksel bir kontrol hissi sunulur.
 * **Koyu Tema & Buzlu Cam (Glassmorphism) Arayüz:** Haritayı merkeze alan koyu lacivert gradyan zemin, yarı saydam hedef kartı ve üst çubukta merkezi oyun modu menüsü yer alır.
 

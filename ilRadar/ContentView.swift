@@ -148,11 +148,16 @@ struct ContentView: View {
                         HStack(spacing: 4) {
                             Image(systemName: "globe.europe.africa.fill")
 
-                            Text("\(passport.masteredIDs.count)/81")
-                                .font(.caption.bold())
+                            Text(
+                                isWorldMode
+                                    ? "\(passport.masteredWorldCount(in: worldCountries))/\(worldCountries.count)"
+                                    : "\(passport.masteredIDs.count)/81"
+                            )
+                            .font(.caption.bold())
                         }
                         .foregroundStyle(.cyan)
                     }
+                    .accessibilityLabel("Ustalık Pasaportu")
                 }
 
                 ToolbarItem(placement: .principal) {
@@ -174,7 +179,7 @@ struct ContentView: View {
                 }
             }
             .sheet(isPresented: $showPassport) {
-                PassportView(passport: passport)
+                PassportView(passport: passport, worldCountries: worldCountries)
             }
             .sheet(isPresented: $engine.isGameOver) {
                 gameOverSheet
@@ -198,6 +203,7 @@ struct ContentView: View {
 
         if tapped.id == target.id {
             worldFoundIDs.insert(tapped.id)
+            passport.markWorldMastered(tapped.id)
             UINotificationFeedbackGenerator()
                 .notificationOccurred(.success)
             pickNextWorldTarget()
@@ -468,7 +474,35 @@ struct ContentView: View {
 
 struct PassportView: View {
     let passport: PassportStore
+    let worldCountries: [WorldCountry]
     @Environment(\.dismiss) private var dismiss
+    @State private var showResetConfirmation = false
+
+    private struct RegionProgress: Identifiable {
+        let name: String
+        let countries: [WorldCountry]
+        var id: String { name }
+    }
+
+    private var worldRegions: [RegionProgress] {
+        let order = ["Avrupa", "Asya", "Afrika", "Kuzey Amerika", "Güney Amerika", "Okyanusya", "Antarktika", "Diğer Bölgeler"]
+        let grouped = Dictionary(grouping: worldCountries) { country in
+            switch country.region {
+            case "Europe", "Avrupa": return "Avrupa"
+            case "Asia", "Asya", "Avrasya": return "Asya"
+            case "Africa", "Afrika": return "Afrika"
+            case "North America", "Kuzey Amerika": return "Kuzey Amerika"
+            case "South America", "Güney Amerika": return "Güney Amerika"
+            case "Oceania", "Okyanusya": return "Okyanusya"
+            case "Antarctica", "Antarktika": return "Antarktika"
+            default: return "Diğer Bölgeler"
+            }
+        }
+        return order.compactMap { name in
+            guard let countries = grouped[name], !countries.isEmpty else { return nil }
+            return RegionProgress(name: name, countries: countries)
+        }
+    }
 
     var body: some View {
         NavigationStack {
@@ -480,6 +514,14 @@ struct PassportView: View {
                         Text("\(passport.masteredIDs.count) / 81")
                             .bold()
                             .foregroundStyle(.cyan)
+                    }
+
+                    HStack {
+                        Text("Uzmanlaşılan Ülke/Bölge")
+                        Spacer()
+                        Text("\(passport.masteredWorldCount(in: worldCountries)) / \(worldCountries.count)")
+                            .bold()
+                            .foregroundStyle(.mint)
                     }
 
                     HStack {
@@ -497,7 +539,7 @@ struct PassportView: View {
                     }
                 }
 
-                Section("Bölge Bazlı Ustalık") {
+                Section("Türkiye · Bölge Bazlı Ustalık") {
                     ForEach(TurkeyRegion.allCases) { region in
                         let regionProvinces = TurkeyData.provinces.filter {
                             $0.region == region
@@ -535,14 +577,42 @@ struct PassportView: View {
                     }
                 }
 
+                Section("Dünya · Kıta Bazlı Ustalık") {
+                    ForEach(worldRegions) { region in
+                        let mastered = passport.masteredWorldCount(in: region.countries)
+
+                        VStack(alignment: .leading, spacing: 6) {
+                            HStack {
+                                Text(region.name)
+                                    .font(.subheadline.bold())
+                                Spacer()
+                                Text("\(mastered)/\(region.countries.count)")
+                                    .font(.caption.bold())
+                                    .foregroundStyle(.secondary)
+                            }
+                            ProgressView(value: Double(mastered), total: Double(region.countries.count))
+                                .tint(.mint)
+                        }
+                        .padding(.vertical, 4)
+                    }
+                }
+
                 Section {
                     Button("İlerlemeyi Sıfırla", role: .destructive) {
-                        passport.resetProgress()
+                        showResetConfirmation = true
                     }
                 }
             }
             .navigationTitle("Ustalık Pasaportu")
             .navigationBarTitleDisplayMode(.inline)
+            .confirmationDialog("Tüm ilerleme sıfırlansın mı?", isPresented: $showResetConfirmation, titleVisibility: .visible) {
+                Button("İlerlemeyi Sıfırla", role: .destructive) {
+                    passport.resetProgress()
+                }
+                Button("İptal", role: .cancel) {}
+            } message: {
+                Text("Türkiye ve Dünya ustalığı ile kişisel rekorların silinecek.")
+            }
             .toolbar {
                 ToolbarItem(placement: .topBarTrailing) {
                     Button("Kapat") {

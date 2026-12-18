@@ -198,33 +198,45 @@ enum TurkeyData {
 // MARK: - Ustalık Pasaportu & Kalıcı Kayıt
 @Observable
 final class PassportStore {
+    private let defaults: UserDefaults
+
     var masteredIDs: Set<Int> {
-        didSet { save() }
+        didSet { defaults.set(Array(masteredIDs), forKey: "mastered_provinces") }
+    }
+    var masteredWorldIDs: Set<String> {
+        didSet { defaults.set(Array(masteredWorldIDs).sorted(), forKey: "mastered_world_countries") }
     }
     var bestBlitzScore: Int {
-        didSet { UserDefaults.standard.set(bestBlitzScore, forKey: "best_blitz") }
+        didSet { defaults.set(bestBlitzScore, forKey: "best_blitz") }
     }
     var bestSurvivalStreak: Int {
-        didSet { UserDefaults.standard.set(bestSurvivalStreak, forKey: "best_survival") }
+        didSet { defaults.set(bestSurvivalStreak, forKey: "best_survival") }
     }
 
-    init() {
-        let saved = UserDefaults.standard.array(forKey: "mastered_provinces") as? [Int] ?? []
-        self.masteredIDs = Set(saved)
-        self.bestBlitzScore = UserDefaults.standard.integer(forKey: "best_blitz")
-        self.bestSurvivalStreak = UserDefaults.standard.integer(forKey: "best_survival")
+    init(defaults: UserDefaults = .standard) {
+        self.defaults = defaults
+        self.masteredIDs = Set(defaults.array(forKey: "mastered_provinces") as? [Int] ?? [])
+        self.masteredWorldIDs = Set(defaults.stringArray(forKey: "mastered_world_countries") ?? [])
+        self.bestBlitzScore = defaults.integer(forKey: "best_blitz")
+        self.bestSurvivalStreak = defaults.integer(forKey: "best_survival")
     }
 
     func markMastered(_ id: Int) {
         masteredIDs.insert(id)
     }
 
-    private func save() {
-        UserDefaults.standard.set(Array(masteredIDs), forKey: "mastered_provinces")
+    func markWorldMastered(_ id: String) {
+        guard !masteredWorldIDs.contains(id) else { return }
+        masteredWorldIDs.insert(id)
+    }
+
+    func masteredWorldCount(in countries: [WorldCountry]) -> Int {
+        masteredWorldIDs.intersection(countries.map(\.id)).count
     }
 
     func resetProgress() {
         masteredIDs.removeAll()
+        masteredWorldIDs.removeAll()
         bestBlitzScore = 0
         bestSurvivalStreak = 0
     }
